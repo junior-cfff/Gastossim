@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizador de Gastos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="cursorAura" aria-hidden="true"></div>
+  <canvas id="cursorParticles" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Controle local</p>
+      <h1>Organizador de gastos</h1>
+    </section>
+
+    <section class="layout">
+      <form id="expense-form" class="panel form-panel" novalidate>
+        <div class="section-title">
+          <h2>Dinheiro</h2>
+        </div>
+
+        <div class="field-grid">
+          <label class="field wide">
+            <span>Valor recebido (R$)</span>
+            <input id="incomeAmount" name="incomeAmount" type="text" inputmode="decimal" placeholder="Ex.: 50,00">
+          </label>
+
+          <div class="field wide">
+            <span>Mês selecionado</span>
+            <div class="month-switcher">
+              <button type="button" id="previousMonthButton" class="month-nav-button">Mês anterior</button>
+              <strong id="selectedMonthDisplay" class="month-display"></strong>
+              <button type="button" id="nextMonthButton" class="month-nav-button">Próximo mês</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="addIncomeButton" class="primary">Guardar</button>
+        </div>
+
+        <div class="section-title compact">
+          <h2>Novo gasto</h2>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Valor do gasto (R$)</span>
+            <input id="expenseAmount" name="expenseAmount" type="text" inputmode="decimal" placeholder="Ex.: 89,90">
+          </label>
+
+          <label class="field">
+            <span>Categoria</span>
+            <input id="expenseCategory" name="expenseCategory" type="text" placeholder="Ex.: Mercado">
+          </label>
+
+          <label class="field">
+            <span>Forma de pagamento</span>
+            <select id="paymentMethod" name="paymentMethod">
+              <option>Débito</option>
+              <option>Crédito</option>
+            </select>
+          </label>
+
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="secondary">Adicionar gasto</button>
+        </div>
+
+        <section class="storage-panel">
+          <div class="storage-copy">
+            <span class="storage-label">Proteção dos dados</span>
+            <strong id="saveStatus">Preparando salvamento...</strong>
+            <span id="saveMeta" class="storage-meta">Último salvamento: —</span>
+          </div>
+
+          <div class="storage-actions">
+            <button type="button" id="downloadBackupButton" class="secondary">Baixar backup</button>
+            <button type="button" id="restoreBackupButton" class="secondary">Restaurar backup</button>
+            <input id="restoreBackupInput" type="file" accept="application/json" hidden>
+          </div>
+        </section>
+
+        <p id="formMessage" class="message" aria-live="polite"></p>
+      </form>
+
+      <section class="panel results-panel" aria-live="polite">
+        <div class="section-title">
+          <h2>Resumo</h2>
+          <p id="currentMonthLabel"></p>
+        </div>
+
+        <div class="stats-grid">
+          <article id="totalBalanceCard" class="stat-card accent">
+            <span class="stat-label">Saldo total</span>
+            <strong id="totalBalanceValue">R$ 0,00</strong>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Total recebido</span>
+            <strong id="totalIncomeValue">R$ 0,00</strong>
+          </article>
+
+          <article id="totalSpentCard" class="stat-card">
+            <span class="stat-label">Total gasto</span>
+            <strong id="totalSpentValue">R$ 0,00</strong>
+          </article>
+
+          <article id="monthIncomeCard" class="stat-card">
+            <span class="stat-label">Entradas no mês</span>
+            <strong id="monthIncomeValue">R$ 0,00</strong>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Gastos no mês</span>
+            <strong id="monthSpentValue">R$ 0,00</strong>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Maior categoria do mês</span>
+            <strong id="topCategoryValue">Sem gastos</strong>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Valor da maior categoria</span>
+            <strong id="topCategoryAmountValue">R$ 0,00</strong>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Movimentações no mês</span>
+            <strong id="movementCountValue">0</strong>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Média por gasto do mês</span>
+            <strong id="averageExpenseValue">R$ 0,00</strong>
+          </article>
+        </div>
+
+        <section class="chart-card">
+          <div class="chart-heading">
+            <span id="chartHint">Sem gastos lançados</span>
+          </div>
+
+          <div class="chart-layout">
+            <div class="chart-wrap">
+              <div id="expenseChart" class="pie-chart" role="img" aria-label="Gráfico de pizza dos gastos por categoria"></div>
+              <p id="chartTotalLabel" class="chart-total">Nenhum gasto lançado</p>
+            </div>
+
+            <div id="categoryLegend" class="legend-list" aria-live="polite"></div>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-title">
+        <h2>Movimentações</h2>
+        <p id="historyMonthLabel"></p>
+      </div>
+
+      <div id="expenseList" class="expense-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
